@@ -147,15 +147,13 @@ func TestLRUCacheConcurrentAccess(*testing.T) {
 	for i := 0; i < 20; i++ {
 		wg.Add(1)
 
-		go func() {
-			defer wg.Done()
-
+		wg.Go(func() {
 			<-start
 
 			for i := 0; i < 1000; i++ {
 				cache.Get("A")
 			}
-		}()
+		})
 	}
 
 	close(start)
